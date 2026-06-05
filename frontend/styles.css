@@ -1,0 +1,965 @@
+/* ==========================================================================
+   Base Variables & Theme Config
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --bg-primary: hsl(222, 47%, 9%);
+    --bg-secondary: hsl(223, 47%, 5%);
+    --bg-panel: hsla(222, 40%, 14%, 0.45);
+    --bg-panel-solid: hsl(222, 40%, 12%);
+    --bg-sidebar: hsla(223, 47%, 4%, 0.85);
+    
+    --border-color: hsla(222, 40%, 30%, 0.35);
+    --border-glow: hsla(243, 75%, 59%, 0.25);
+    
+    --accent-indigo: hsl(243, 75%, 65%);
+    --accent-cyan: hsl(190, 95%, 50%);
+    --accent-violet: hsl(263, 90%, 65%);
+    --accent-green: hsl(145, 80%, 50%);
+    --accent-red: hsl(355, 80%, 60%);
+    
+    --text-primary: hsl(210, 40%, 98%);
+    --text-secondary: hsl(215, 20%, 75%);
+    --text-muted: hsl(217, 15%, 50%);
+    
+    /* Typography */
+    --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'Fira Code', monospace;
+    
+    /* Spacing & Borders */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --shadow-premium: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   Global Resets & Layout
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow: hidden;
+    height: 100vh;
+}
+
+.app-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: hsla(222, 40%, 30%, 0.5);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-indigo);
+}
+
+/* ==========================================================================
+   Sidebar Styles
+   ========================================================================== */
+.sidebar {
+    width: 320px;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    z-index: 10;
+    backdrop-filter: blur(20px);
+}
+
+.sidebar-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--accent-indigo), var(--accent-violet));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 16px var(--border-glow);
+}
+
+.logo-icon i {
+    font-size: 20px;
+    color: white;
+}
+
+.logo-text {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.5px;
+    background: linear-gradient(to right, #fff, var(--text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Status Indicator */
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    align-self: flex-start;
+    border: 1px solid transparent;
+}
+
+.status-indicator.online {
+    background-color: hsla(145, 80%, 50%, 0.1);
+    border-color: hsla(145, 80%, 50%, 0.2);
+    color: var(--accent-green);
+}
+
+.status-indicator.offline {
+    background-color: hsla(355, 80%, 60%, 0.1);
+    border-color: hsla(355, 80%, 60%, 0.2);
+    color: var(--accent-red);
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    position: relative;
+}
+
+.status-indicator.online .status-dot {
+    background-color: var(--accent-green);
+    box-shadow: 0 0 8px var(--accent-green);
+    animation: status-pulse 2s infinite;
+}
+
+.status-indicator.offline .status-dot {
+    background-color: var(--accent-red);
+    box-shadow: 0 0 8px var(--accent-red);
+}
+
+@keyframes status-pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Sidebar Menu */
+.sidebar-nav {
+    flex-grow: 1;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.nav-section-title {
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.lessons-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.loading-menu-item {
+    color: var(--text-muted);
+    font-size: 13px;
+    font-style: italic;
+    padding: 8px;
+}
+
+.lesson-nav-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    padding: 12px 16px;
+    text-align: left;
+    font-family: var(--font-body);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.lesson-nav-btn:hover {
+    background-color: hsla(222, 40%, 20%, 0.3);
+    color: var(--text-primary);
+}
+
+.lesson-nav-btn.active {
+    background: linear-gradient(to right, hsla(243, 75%, 65%, 0.15), transparent);
+    border-left: 3px solid var(--accent-indigo);
+    color: var(--text-primary);
+}
+
+.lesson-nav-btn span.lesson-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.lesson-nav-btn.active span.lesson-sub {
+    color: var(--accent-cyan);
+}
+
+.sidebar-footer {
+    padding: 24px;
+    border-top: 1px solid var(--border-color);
+}
+
+.dev-info p {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.btn-mock {
+    width: 100%;
+    background-color: hsla(222, 40%, 20%, 0.4);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btn-mock:hover {
+    background-color: hsla(222, 40%, 30%, 0.6);
+    color: var(--text-primary);
+    border-color: var(--accent-indigo);
+}
+
+.btn-mock.active {
+    background-color: hsla(190, 95%, 50%, 0.15);
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+}
+
+/* ==========================================================================
+   Main Content Area General
+   ========================================================================== */
+.main-content {
+    flex-grow: 1;
+    height: 100%;
+    overflow-y: auto;
+    position: relative;
+}
+
+.content-view {
+    display: none;
+    min-height: 100%;
+    padding: 32px;
+}
+
+.content-view.active {
+    display: block;
+}
+
+/* Glass Panel Utility Class */
+.glass-panel {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-premium);
+    backdrop-filter: blur(16px);
+}
+
+/* ==========================================================================
+   Welcome / Landing Hub Page
+   ========================================================================== */
+#welcome-view {
+    display: none;
+}
+#welcome-view.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-section {
+    max-width: 900px;
+    width: 100%;
+    position: relative;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.hero-bg-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, hsla(243, 75%, 65%, 0.12) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, hsla(243, 75%, 65%, 0.1), hsla(190, 95%, 50%, 0.1));
+    border: 1px solid var(--border-glow);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.hero-section h1 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 44px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    background: linear-gradient(to right, #ffffff 40%, var(--text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+}
+
+.hero-lead {
+    font-size: 18px;
+    color: var(--text-secondary);
+    max-width: 640px;
+    margin: 0 auto 48px auto;
+    font-weight: 300;
+}
+
+/* Hub Lesson Cards */
+.hero-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    text-align: left;
+}
+
+.welcome-card {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 32px;
+    cursor: pointer;
+    transition: var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.welcome-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent, hsla(243, 75%, 65%, 0.03));
+    z-index: 1;
+    pointer-events: none;
+}
+
+.welcome-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-indigo);
+    box-shadow: 0 12px 40px rgba(99, 102, 241, 0.15);
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    background-color: hsla(222, 40%, 20%, 0.5);
+    border: 1px solid var(--border-color);
+    transition: var(--transition-fast);
+}
+
+.welcome-card:hover .card-icon {
+    background: linear-gradient(135deg, var(--accent-indigo), var(--accent-violet));
+    border-color: transparent;
+    box-shadow: 0 0 12px var(--border-glow);
+}
+
+.welcome-card:hover .card-icon i {
+    color: white;
+}
+
+.welcome-card h3 {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.welcome-card p {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    flex-grow: 1;
+    line-height: 1.5;
+}
+
+.welcome-card .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-cyan);
+}
+
+.welcome-card .card-footer i {
+    transform: translateX(0);
+    transition: var(--transition-fast);
+}
+
+.welcome-card:hover .card-footer i {
+    transform: translateX(6px);
+}
+
+/* Custom card gradients for focus */
+.welcome-card.card-attention:hover {
+    border-color: var(--accent-violet);
+    box-shadow: 0 12px 40px rgba(167, 139, 250, 0.15);
+}
+.welcome-card.card-resnet:hover {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 12px 40px rgba(34, 211, 238, 0.15);
+}
+
+/* ==========================================================================
+   Lesson Detail View & Top Navbar
+   ========================================================================== */
+.lesson-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.btn-back {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-back:hover {
+    background-color: hsla(222, 40%, 20%, 0.5);
+    color: var(--text-primary);
+    border-color: var(--text-muted);
+}
+
+.header-titles h2 {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.header-titles p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Grid Layout */
+.lesson-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 32px;
+    align-items: start;
+}
+
+/* ==========================================================================
+   Left Column: Lesson Content (Markdown)
+   ========================================================================== */
+.lesson-material {
+    padding: 32px;
+    overflow-y: visible;
+}
+
+/* Markdown typography styles to look premium */
+.markdown-body h1, 
+.markdown-body h2, 
+.markdown-body h3 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    margin-top: 28px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.markdown-body h1 {
+    font-size: 26px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+}
+.markdown-body h2 {
+    font-size: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 6px;
+}
+.markdown-body h3 {
+    font-size: 16px;
+}
+
+.markdown-body p {
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+    font-size: 14.5px;
+    line-height: 1.7;
+}
+
+.markdown-body code {
+    background-color: hsla(222, 40%, 20%, 0.6);
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent-cyan);
+}
+
+.markdown-body pre {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+.markdown-body pre code {
+    background-color: transparent;
+    padding: 0;
+    color: var(--text-primary);
+}
+
+.markdown-body ul, 
+.markdown-body ol {
+    margin-bottom: 16px;
+    padding-left: 20px;
+    color: var(--text-secondary);
+}
+
+.markdown-body li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+.markdown-body blockquote {
+    border-left: 4px solid var(--accent-indigo);
+    background-color: hsla(243, 75%, 65%, 0.05);
+    padding: 12px 20px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-bottom: 20px;
+}
+
+.markdown-body blockquote p {
+    margin-bottom: 0;
+    font-style: italic;
+}
+
+/* Center and pad math blocks */
+.markdown-body .katex-display {
+    margin: 24px 0;
+    padding: 16px;
+    background-color: hsla(222, 40%, 5%, 0.3);
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--border-color);
+}
+
+/* ==========================================================================
+   Right Column: Sandbox Cards
+   ========================================================================== */
+.lesson-sandbox {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sandbox-card {
+    padding: 24px;
+}
+
+.sandbox-card .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.sandbox-card h3 {
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-primary);
+}
+
+.sandbox-card h3 i {
+    color: var(--accent-indigo);
+}
+
+/* Visualizer Canvas */
+.vis-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-color: hsl(223, 47%, 4%);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+#vis-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.vis-overlay {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: var(--accent-cyan);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border-glow);
+    pointer-events: none;
+}
+
+.vis-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-icon {
+    background-color: hsla(222, 40%, 20%, 0.4);
+    border: 1px solid var(--border-color);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+}
+
+.btn-icon:hover {
+    background-color: var(--accent-indigo);
+    color: white;
+    border-color: transparent;
+}
+
+/* Hyperparameter Tuning Sliders */
+.sliders-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.slider-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.slider-name {
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.slider-value {
+    font-family: var(--font-mono);
+    color: var(--accent-cyan);
+    font-weight: 600;
+}
+
+/* Slider Track & Thumb Customization */
+.custom-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--bg-secondary);
+    outline: none;
+    border: 1px solid var(--border-color);
+}
+
+.custom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-indigo), var(--accent-violet));
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 0 6px var(--accent-indigo);
+    transition: var(--transition-fast);
+}
+
+.custom-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.25);
+    background: var(--accent-cyan);
+    box-shadow: 0 0 10px var(--accent-cyan);
+}
+
+/* Metrics Cards: Side-by-side Layout */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.metrics-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.shapes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.shape-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.shape-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+.shape-item code {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--text-primary);
+    background-color: hsla(222, 40%, 10%, 0.4);
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+
+.metric-divider {
+    border: 0;
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 16px 0;
+}
+
+.intermediate-shapes-header {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.intermediate-shapes-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.intermediate-shape-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid hsla(222, 40%, 20%, 0.2);
+}
+
+.intermediate-shape-name {
+    color: var(--text-secondary);
+}
+
+.intermediate-shape-val {
+    font-family: var(--font-mono);
+    color: var(--accent-cyan);
+    font-weight: 500;
+}
+
+/* FLOPS Calculation Layout */
+.flops-equation {
+    display: flex;
+    justify-content: center;
+    background-color: hsla(222, 40%, 5%, 0.3);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--border-color);
+    margin-bottom: 16px;
+    font-size: 12.5px;
+}
+
+.flops-result {
+    text-align: center;
+    margin-top: auto;
+}
+
+.flops-value {
+    font-size: 22px;
+    font-weight: 800;
+    font-family: var(--font-heading);
+    color: var(--accent-cyan);
+    margin-bottom: 6px;
+    text-shadow: 0 0 10px hsla(190, 95%, 50%, 0.25);
+}
+
+.flops-explanation {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    text-align: left;
+}
+
+/* Breakthroughs Card List */
+.breakthroughs-list-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.breakthroughs-list-items li {
+    font-size: 13px;
+    color: var(--text-secondary);
+    position: relative;
+    padding-left: 20px;
+    line-height: 1.5;
+}
+
+.breakthroughs-list-items li::before {
+    content: '\f091';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 2px;
+    color: var(--accent-violet);
+    font-size: 11px;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1100px) {
+    .lesson-grid {
+        grid-template-columns: 1fr;
+    }
+    .app-container {
+        height: auto;
+        overflow-y: auto;
+    }
+    body {
+        overflow-y: auto;
+        height: auto;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .app-container {
+        flex-direction: column;
+    }
+}

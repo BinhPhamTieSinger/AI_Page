@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Architecture Lab | Interactive AI Block Tutorials</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- KaTeX CSS for beautiful math -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <span class="logo-text">AI Lab</span>
+                </div>
+                <div id="backend-status" class="status-indicator offline">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Backend Offline</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">AI Architectures</div>
+                <ul id="lessons-list" class="lessons-menu">
+                    <!-- Loaded dynamically -->
+                    <li class="loading-menu-item">Loading lessons...</li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="dev-info">
+                    <p>Antigravity AI Page v1.0</p>
+                    <button id="toggle-mock-data" class="btn-mock">
+                        <i class="fa-solid fa-database"></i> Enable Local Mock Data
+                    </button>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Welcome Landing Page (Shown when no lesson is active) -->
+            <section id="welcome-view" class="content-view active">
+                <div class="hero-section">
+                    <div class="hero-bg-glow"></div>
+                    <div class="hero-content">
+                        <span class="hero-tag">Interactive AI Architectures</span>
+                        <h1>Deconstruct & Learn the Building Blocks of AI</h1>
+                        <p class="hero-lead">
+                            Explore neural network components step-by-step. Tune dimensions, calculate operations complexity in real-time, and watch matrix transformations come to life.
+                        </p>
+                        
+                        <div class="hero-cards">
+                            <div class="welcome-card card-attention" onclick="app.selectLesson('transformer-attention')">
+                                <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
+                                <h3>Multi-Head Attention</h3>
+                                <p>Deconstruct Q, K, and V projections, dot-product similarity, scaling, softmax attention weights, and multi-head concatenation.</p>
+                                <div class="card-footer">
+                                    <span>Launch Lab</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="welcome-card card-resnet" onclick="app.selectLesson('resnet-block')">
+                                <div class="card-icon"><i class="fa-solid fa-route"></i></div>
+                                <h3>ResNet Residual Block</h3>
+                                <p>Deconstruct the 3x3 convolutional layers, the highway shortcut connection, identity addition, and solve vanishing gradients.</p>
+                                <div class="card-footer">
+                                    <span>Launch Lab</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Lesson Detailed View -->
+            <section id="lesson-view" class="content-view">
+                <!-- Top Navigation Bar -->
+                <header class="lesson-header">
+                    <button class="btn-back" onclick="app.showWelcome()">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Hub
+                    </button>
+                    <div class="header-titles">
+                        <h2 id="lesson-title">Lesson Title</h2>
+                        <p id="lesson-subtitle">Lesson Subtitle</p>
+                    </div>
+                </header>
+                
+                <div class="lesson-grid">
+                    
+                    <!-- Left Column: Rich Text Lesson & Formulas -->
+                    <article class="lesson-material glass-panel">
+                        <div id="lesson-markdown" class="markdown-body">
+                            <!-- Parsed Markdown content will go here -->
+                        </div>
+                    </article>
+                    
+                    <!-- Right Column: Interactive Sandbox & Analytics -->
+                    <div class="lesson-sandbox">
+                        
+                        <!-- 1. Interactive Visualizer -->
+                        <div class="sandbox-card visualizer-card glass-panel">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-project-diagram"></i> Architecture Viewer</h3>
+                                <div class="vis-controls">
+                                    <button id="btn-play-pause" class="btn-icon" title="Play/Pause Animation">
+                                        <i class="fa-solid fa-pause"></i>
+                                    </button>
+                                    <button id="btn-reset-vis" class="btn-icon" title="Reset Animation">
+                                        <i class="fa-solid fa-rotate-left"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="vis-container">
+                                <canvas id="vis-canvas"></canvas>
+                                <div id="vis-overlay" class="vis-overlay"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- 2. Hyperparameter Sliders -->
+                        <div class="sandbox-card controls-card glass-panel">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-sliders"></i> Hyperparameter Tuning</h3>
+                            </div>
+                            <div id="sliders-container" class="sliders-grid">
+                                <!-- Dynamic Sliders go here -->
+                            </div>
+                        </div>
+                        
+                        <!-- 3. Metrics Summary: Dynamic Shapes + FLOPS -->
+                        <div class="metrics-grid">
+                            
+                            <!-- Input/Output Shapes Card -->
+                            <div class="sandbox-card metrics-card shapes-card glass-panel">
+                                <div class="card-header">
+                                    <h3><i class="fa-solid fa-vector-square"></i> Input/Output Shapes</h3>
+                                </div>
+                                <div class="shapes-list">
+                                    <div class="shape-item">
+                                        <span class="shape-label">Input Shape:</span>
+                                        <code id="shape-input-val">B × S × D</code>
+                                    </div>
+                                    <div class="shape-item">
+                                        <span class="shape-label">Output Shape:</span>
+                                        <code id="shape-output-val">B × S × D</code>
+                                    </div>
+                                </div>
+                                <hr class="metric-divider">
+                                <div class="intermediate-shapes-header">Intermediate Layers:</div>
+                                <ul id="shapes-intermediate" class="intermediate-shapes-list">
+                                    <!-- Dynamic intermediate shapes -->
+                                </ul>
+                            </div>
+                            
+                            <!-- FLOPS Calculator Card -->
+                            <div class="sandbox-card metrics-card flops-card glass-panel">
+                                <div class="card-header">
+                                    <h3><i class="fa-solid fa-bolt"></i> Computational Complexity</h3>
+                                </div>
+                                <div class="flops-equation">
+                                    <div id="flops-math-block">$$FLOPS$$</div>
+                                </div>
+                                <div class="flops-result">
+                                    <div class="flops-value" id="flops-number">0.00 MFLOPs</div>
+                                    <div class="flops-explanation" id="flops-desc">Recalculating...</div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                        
+                        <!-- 4. Breakthroughs Panel -->
+                        <div class="sandbox-card breakthroughs-card glass-panel">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-trophy"></i> Architectural Breakthroughs</h3>
+                            </div>
+                            <ul id="breakthroughs-list" class="breakthroughs-list-items">
+                                <!-- Dynamic breakthrough bullets -->
+                            </ul>
+                        </div>
+                        
+                    </div>
+                    
+                </div>
+            </section>
+            
+        </main>
+    </div>
+    
+    <!-- KaTeX library for auto rendering LaTeX math -->
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    
+    <!-- Marked.js for parsing Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <!-- Anime.js for smooth canvas/DOM micro-animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- Project Scripts -->
+    <script src="animations.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
